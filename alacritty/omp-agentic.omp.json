@@ -1,0 +1,111 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 3,
+  "final_space": true,
+  "console_title_template": "{{ .Shell }} {{ .Folder }}",
+  "transient_prompt": {
+    "template": "{{if gt .Code 0}}[x]{{else}}\u00bb{{end}} "
+  },
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": false,
+      "segments": [
+        {
+          "type": "path",
+          "style": "plain",
+          "foreground": "#CDD6F4",
+          "background": "#313244",
+          "properties": {
+            "style": "full",
+            "folder_separator_icon": "\\"
+          },
+          "template": " {{ .Path }} "
+        },
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#313244",
+          "template": " |"
+        },
+        {
+          "type": "git",
+          "style": "plain",
+          "foreground": "#11111B",
+          "background": "#A6E3A1",
+          "properties": {
+            "fetch_status": true,
+            "fetch_upstream_icon": true,
+            "branch_icon": ""
+          },
+          "template": "{{ if .HEAD }} git {{ .HEAD }}{{ if or (.Working.Changed) (.Staging.Changed) }} *{{ end }}{{ if gt .Ahead 0 }} ↑{{ .Ahead }}{{ end }}{{ if gt .Behind 0 }} ↓{{ .Behind }}{{ end }} {{ end }}"
+        },
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#A6E3A1",
+          "template": " "
+        }
+      ]
+    },
+    {
+      "type": "rprompt",
+      "overflow": "hidden",
+      "segments": [
+        {
+          "type": "python",
+          "style": "plain",
+          "foreground": "#11111B",
+          "background": "#F9E2AF",
+          "template": " py {{ .Venv }} {{ if .Error }}!{{ end }} "
+        },
+        {
+          "type": "go",
+          "style": "plain",
+          "foreground": "#11111B",
+          "background": "#94E2D5",
+          "template": " go {{ .Full }} "
+        },
+        {
+          "type": "node",
+          "style": "plain",
+          "foreground": "#11111B",
+          "background": "#A6E3A1",
+          "template": " node {{ .Full }} "
+        },
+        {
+          "type": "executiontime",
+          "style": "plain",
+          "foreground": "#F9E2AF",
+          "properties": {
+            "threshold": 1500
+          },
+          "template": " {{ .FormattedMs }} "
+        },
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground": "#F38BA8",
+          "template": "{{ if gt .Code 0 }} code={{ .Code }} {{ end }}"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#74C7EC",
+          "template": "> "
+        }
+      ]
+    }
+  ],
+  "secondary_prompt": {
+    "template": "\u00bb "
+  }
+}
