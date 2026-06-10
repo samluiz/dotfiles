@@ -1,0 +1,22 @@
+add_newline = true
+command_timeout = 1000
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+
+[directory]
+truncation_length = 4
+truncate_to_repo = false
+
+[git_branch]
+symbol = "git:"
+
+[golang]
+symbol = "go "
+
+[java]
+symbol = "java "
+
+[nodejs]
+symbol = "node "
